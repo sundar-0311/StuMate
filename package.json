@@ -1,0 +1,10 @@
+{
+  "name": "stumate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test \"syllabus-tracker/tests/*.test.mjs\" && node report-fixer/tests/run.mjs",
+    "accuracy": "node syllabus-tracker/tests/accuracy/keyword.mjs"
+  }
+}

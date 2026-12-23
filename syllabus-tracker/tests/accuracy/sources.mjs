@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { pageUnits } from '../../website/js/matcher.js';
+import { pageUnits } from '../../../website/syllabus/js/matcher.js';
 const read = (file, as) => readFileSync(new URL(file, import.meta.url), as);
 export function vtt(file) {
   return read(file, 'utf8').replace(/\r/g, '').split('\n\n').flatMap(b => {

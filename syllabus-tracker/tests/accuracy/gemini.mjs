@@ -3,7 +3,7 @@
 // Answers are saved in data/, so re-scoring does not use up the free limit. Delete them to ask again.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { topics, videos } from './truth.mjs';
-import { words } from '../../website/js/matcher.js';
+import { words } from '../../../website/syllabus/js/matcher.js';
 import { vtt } from './sources.mjs';
 import { score } from './score.mjs';
 const [mode, only] = process.argv.slice(2), key = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';

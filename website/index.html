@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StuMate</title>
+<meta name="description" content="Free tools for students: find where each syllabus topic is taught, and give your project report the right format.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231857a8'/><path d='M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/site.css">
+<link rel="stylesheet" href="shared/home.css">
+<script>
+  // Set before the page draws, so dark mode does not flash white
+  document.documentElement.style.colorScheme = localStorage.getItem('syllabus-tracker-mode') ?? '';
+</script>
+<script type="module" src="shared/site.js"></script>
+<script type="module" src="shared/home.js"></script>
+</head>
+<body>
+<!-- Icons from Lucide, see syllabus/vendor/icons/lucide-LICENSE -->
+<svg hidden>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+</svg>
+<header id="site">
+  <div>
+    <a id="home" href="./" aria-current="page" aria-label="StuMate home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><path d="M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4"/></svg><span>StuMate</span></a>
+    <nav aria-label="Tools">
+      <a href="syllabus/">Syllabus<span> Tracker</span></a>
+      <a href="report/">Report<span> Fixer</span></a>
+    </nav>
+    <fieldset id="mode">
+      <legend class="sr">Theme</legend>
+      <label title="Match my device"><input type="radio" name="mode" value=""><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="sr">Auto</span></label>
+      <label title="Light"><input type="radio" name="mode" value="light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="sr">Light</span></label>
+      <label title="Dark"><input type="radio" name="mode" value="dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="sr">Dark</span></label>
+    </fieldset>
+  </div>
+</header>
+<main data-front="exam">
+  <div class="choose">
+    <h1><span>Study for your exam,</span> <span>finish your report</span></h1>
+    <ul class="choices">
+      <li data-paper="exam"><h2><a href="syllabus/">Study for an exam</a></h2>
+        <p>Syllabus Tracker finds the textbook page and the minute of the lecture for every topic, and plans your days until the exam.</p><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+      <li data-paper="report"><h2><a href="report/">Fix a project report</a></h2>
+        <p>Report Fixer gives your Word file the same format as a sample report, without changing a word.</p><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+    </ul>
+    <p class="note">Free, with no account. Your files stay on this computer.</p>
+  </div>
+  <div class="desk" aria-hidden="true">
+    <div class="papers">
+      <a class="paper report" data-paper="report" href="report/" tabindex="-1"><div class="messy"><h4>CHAPTER 1<br>INTRODUCTION</h4><h5>1.1 Overview</h5><p>The system reads the values from each sensor and stores them in a local database before they are shown to the farmer. Each reading has a time, so the farmer can see how the soil changes during the day.</p><h5>1.2 Problem</h5><p>Earlier methods needed a person to visit the field every day, which was slow and gave results that were hard to compare. The new system needs no visit, and it warns the farmer when the soil is dry.</p><p>The system reads the values from each sensor and stores them in a local database before they are shown to the farmer. Each reading has a time, so the farmer can see how the soil changes during the day.</p></div><div class="tidy"><h4>CHAPTER 1<br>INTRODUCTION</h4><h5>1.1 Overview</h5><p>The system reads the values from each sensor and stores them in a local database before they are shown to the farmer. Each reading has a time, so the farmer can see how the soil changes during the day.</p><h5>1.2 Problem</h5><p>Earlier methods needed a person to visit the field every day, which was slow and gave results that were hard to compare. The new system needs no visit, and it warns the farmer when the soil is dry.</p><p>The system reads the values from each sensor and stores them in a local database before they are shown to the farmer. Each reading has a time, so the farmer can see how the soil changes during the day.</p></div></a>
+      <a class="paper exam notebook" data-paper="exam" href="syllabus/" tabindex="-1">
+        <span class="highlighter"></span>
+        <b></b>
+        <ul id="topics"></ul>
+      </a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

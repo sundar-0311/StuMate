@@ -1,0 +1,68 @@
+/* Design tokens. Components use these names only, never raw colours. light-dark(light, dark). */
+@font-face { font-family: Geist; src: url(fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Anek; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026; }
+@font-face { font-family: Anek; src: url(fonts/anek-tamil.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0B82-0BFA; }
+@font-face { font-family: Anek; src: url(fonts/anek-devanagari.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0900-097F; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces, back to front */
+  --bg: light-dark(#f5f7f9, #0f1419);
+  --surface: light-dark(#ffffff, #171d24);
+  --surface-2: light-dark(#eff2f5, #1f262f);
+  --surface-3: light-dark(#e3e8ed, #2a333e);
+  --border: light-dark(#dee4ea, #2a333e);
+  --field: light-dark(#7b8796, #6b7888);
+
+  /* The navy desk, and ruled paper: lines, red margin, marker */
+  --desk: light-dark(#15345f, #112743);
+  --on-desk: #ffffff;
+  --on-desk-2: #c5d3e6;
+  --rule: light-dark(#dbe5f0, #232d39);
+  --margin: light-dark(#e08a86, #7d4145);
+  --marker: light-dark(#ffe58a, #5e4e16);
+
+  --text: light-dark(#14202e, #e9edf2);
+  --text-2: light-dark(#4a5665, #a5b0bd);
+  --text-3: light-dark(#5f6b7a, #8d99a7);
+
+  /* Ballpoint blue leads. Teal only marks videos. */
+  --accent: light-dark(#1857a8, #2b6cc4);
+  --accent-hover: light-dark(#12468a, #2461b3);
+  --accent-text: light-dark(#1857a8, #8dbaf3);
+  --accent-soft: light-dark(#e5eef8, #1a2e47);
+  --on-accent: #ffffff;
+  --video: light-dark(#0c6472, #7fccd8);
+  --video-soft: light-dark(#e0f0f2, #17343b);
+
+  /* Status: text and dot, then quiet background */
+  --found: light-dark(#1d7447, #74cf9d);
+  --found-soft: light-dark(#e5f4eb, #18302a);
+  --partial: light-dark(#875800, #e5b963);
+  --partial-soft: light-dark(#fbf0d9, #332b1f);
+  --missing: light-dark(#b0343d, #f0959b);
+  --missing-soft: light-dark(#fbe9ea, #37212a);
+  --unknown: var(--text-3);
+  --unknown-soft: var(--surface-2);
+
+  --font: Geist, Anek, "Nirmala UI", system-ui, sans-serif;
+  --display: Anek, "Nirmala UI", system-ui, sans-serif; /* page titles only */
+  --size-xs: 12px;
+  --size-s: 13px;
+  --size-m: 14px;
+  --size-l: 16px;
+  --size-xl: 28px;
+  --size-2xl: 36px;
+
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --control: 36px;
+  --shadow: light-dark(0 1px 2px #14202e0a, 0 0 #0000);
+  --scrim: light-dark(#14202e66, #000000a6);
+  --shadow-float: light-dark(0 12px 32px #14202e26, 0 12px 32px #00000080);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --motion: 150ms var(--ease);
+  --enter: 200ms var(--ease);
+}

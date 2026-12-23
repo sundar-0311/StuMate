@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Fixer | StuMate</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231857a8'/><path d='M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Set before the page draws, so dark mode does not flash white
+  document.documentElement.style.colorScheme = localStorage.getItem('syllabus-tracker-mode') ?? '';
+</script>
+<script type="module" src="../shared/site.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<!-- Icons from Lucide (ISC licence) -->
+<svg hidden>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+</svg>
+<header id="site">
+  <div>
+    <a id="home" href="../" aria-label="StuMate home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><path d="M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4"/></svg><span>StuMate</span></a>
+    <nav aria-label="Tools">
+      <a href="../syllabus/">Syllabus<span> Tracker</span></a>
+      <a href="../report/" aria-current="page">Report<span> Fixer</span></a>
+    </nav>
+    <fieldset id="mode">
+      <legend class="sr">Theme</legend>
+      <label title="Match my device"><input type="radio" name="mode" value=""><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="sr">Auto</span></label>
+      <label title="Light"><input type="radio" name="mode" value="light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="sr">Light</span></label>
+      <label title="Dark"><input type="radio" name="mode" value="dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="sr">Dark</span></label>
+    </fieldset>
+  </div>
+</header>
+<noscript>This page needs JavaScript.</noscript>
+<div class="band"><div><div>
+  <h1 class="sr">Report Fixer</h1>
+  <h2>Make your report look like a sample</h2>
+  <p>Choose a report that already has the right format, then yours. You get back a copy of your report in that format, with every word kept.</p>
+</div></div></div>
+<main>
+  <div class="files">
+    <section class="card"><h3>1. Sample with the right format</h3>
+      <label class="drop"><input type="file" id="sample" accept=".docx"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span><b>Choose a Word file</b> or drop it here</span></label>
+      <p class="hint" id="sample-info">A senior's approved report or your college's template</p></section>
+    <section class="card"><h3>2. Your report</h3>
+      <label class="drop"><input type="file" id="report" accept=".docx"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span><b>Choose a Word file</b> or drop it here</span></label>
+      <p class="hint" id="report-info">Your own file is never changed</p></section>
+  </div>
+  <p id="message" role="status" hidden></p>
+  <section id="done" class="card" hidden tabindex="-1" aria-labelledby="done-title"></section>
+  <section id="about" class="card ruled">
+    <div><h3>Changed to match the sample</h3>
+      <ul><li>Page size and margins</li><li>Page numbers</li><li>Chapter titles and headings</li><li>Normal text, lists and references</li><li>Figure and table captions</li></ul></div>
+    <div><h3>Kept as you wrote it</h3>
+      <ul><li>Every word</li><li>Bold words inside sentences</li><li>Pictures, tables and equations</li><li>The layout of your cover page</li><li>Your original file</li></ul></div>
+  </section>
+  <div id="review" hidden>
+    <section class="card">
+      <h3>What will change</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="What will change"><table><thead><tr><th scope="col">Part</th><th scope="col">Sample</th><th scope="col">Your report now</th><th scope="col">Already right</th></tr></thead><tbody id="compare"></tbody></table></div>
+    </section>
+    <section class="card">
+      <div class="head"><div><h3>Check the headings</h3><p class="hint" id="unsure"></p></div><label class="switch"><input type="checkbox" id="everything"> Show all text</label></div>
+      <ul id="parts"></ul>
+    </section>
+  </div>
+</main>
+<div id="action" hidden><div><button type="button" class="primary" id="fix">Fix my report</button><span class="hint">Downloads a new Word file</span></div></div>
+<footer>Your files stay on this computer. Nothing is uploaded.</footer>
+</body>
+</html>

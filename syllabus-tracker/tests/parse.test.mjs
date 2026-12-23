@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSyllabus, parseTranscript, youtubeId, otherScript, clock } from '../website/js/parse.js';
+import { parseSyllabus, parseTranscript, youtubeId, otherScript, clock } from '../../website/syllabus/js/parse.js';
 const names = t => parseSyllabus(t).map(x => x.name);
 test('dash-separated units that wrap across lines', () => {
   const t = parseSyllabus('CS301 DATA STRUCTURES\nOBJECTIVES: learn things\nUNIT IV GRAPHS 9\nRepresentation of Graphs – Breadth-first\ntraversal – Topological Sort\nTEXT BOOKS\n1. Some Author, Some Book');

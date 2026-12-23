@@ -49,7 +49,8 @@ export function findTopics(topics, units, { near = 10, gap = 1 } = {}) {
 }
 
 // Book pages (text per page) -> units, one per line, so a result can quote the line it came from.
-export function pageUnits(pages) {
-  return pages.flatMap((text, i) => isListingPage(text) ? [] :
+// Past papers keep every page: they have no contents page, and dotted lines for answers look like one.
+export function pageUnits(pages, skipListings = true) {
+  return pages.flatMap((text, i) => skipListings && isListingPage(text) ? [] :
     text.replace(/-\n(?=[a-z])/g, '').split('\n').filter(l => l.trim()).map(line => ({ pos: i + 1, text: line })));
 }

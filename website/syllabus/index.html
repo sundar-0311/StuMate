@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syllabus Tracker</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%234450d4'/><path d='M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/tokens.css">
+<title>Syllabus Tracker | StuMate</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231857a8'/><path d='M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/site.css">
 <link rel="stylesheet" href="css/style.css">
 <script>
   // Set before the page draws, so dark mode does not flash white
   document.documentElement.style.colorScheme = localStorage.getItem('syllabus-tracker-mode') ?? '';
 </script>
+<script type="module" src="../shared/site.js"></script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -31,30 +33,45 @@
   <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol>
 </svg>
 
-<header id="bar">
+<header id="site">
   <div>
-    <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><path d="M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4"/></svg>Syllabus Tracker</h1>
-    <span id="subject-box" class="select"><select id="subject" aria-label="Subject"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-    <button type="button" id="new-subject"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New subject</button>
+    <a id="home" href="../" aria-label="StuMate home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><path d="M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4"/></svg><span>StuMate</span></a>
+    <nav aria-label="Tools">
+      <a href="../syllabus/" aria-current="page">Syllabus<span> Tracker</span></a>
+      <a href="../report/">Report<span> Fixer</span></a>
+    </nav>
     <fieldset id="mode">
       <legend class="sr">Theme</legend>
       <label title="Match my device"><input type="radio" name="mode" value=""><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="sr">Auto</span></label>
       <label title="Light"><input type="radio" name="mode" value="light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="sr">Light</span></label>
       <label title="Dark"><input type="radio" name="mode" value="dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="sr">Dark</span></label>
     </fieldset>
-    <button type="button" id="options-button" popovertarget="options"><svg class="icon" aria-hidden="true"><use href="#i-ellipsis"/></svg>Options</button>
-    <div id="options" popover>
-      <button type="button" id="edit-topics"><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>Edit topics</button>
-      <button type="button" id="rename-subject"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Rename subject</button>
-      <button type="button" id="delete-subject"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete subject</button>
-    </div>
   </div>
 </header>
 
 <noscript>This page needs JavaScript.</noscript>
+
+<div id="bar" class="band">
+  <div>
+    <h1 class="sr">Syllabus Tracker</h1>
+    <div id="head"></div>
+    <div class="tools">
+      <button type="button" id="subjects-button" popovertarget="subjects">My subjects<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <div id="subjects" class="menu" popover><ul id="subject-list" aria-label="My subjects"></ul></div>
+      <button type="button" id="new-subject"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New subject</button>
+      <button type="button" id="options-button" popovertarget="options"><svg class="icon" aria-hidden="true"><use href="#i-ellipsis"/></svg>Options</button>
+      <div id="options" class="menu" popover>
+        <button type="button" id="edit-topics"><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>Edit topics</button>
+        <button type="button" id="rename-subject"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Rename subject</button>
+        <button type="button" id="delete-subject"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete subject</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="layout">
   <main id="topics"></main>
@@ -92,6 +109,17 @@
       </form>
       </div>
     </details>
+    <details id="paper-panel" name="add" class="add-panel">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"/></svg><span>Past exam papers<small>See which topics are asked most</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <div class="body">
+      <label class="drop">
+        <input type="file" id="paper-file" accept="application/pdf" multiple>
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+        <span><b>Choose past paper PDFs</b> or drop them here</span>
+      </label>
+      <p class="hint">Use one PDF for each exam. Scanned papers will not work.</p>
+      </div>
+    </details>
     <details id="syllabus-panel" name="add" class="add-panel">
       <summary><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>Syllabus<small>PDF or pasted text</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
       <div class="body">
@@ -107,6 +135,10 @@
       </div>
     </details>
   </aside>
+  <figure id="example" hidden>
+    <figcaption>Example of a finished list</figcaption>
+    <div class="notebook" aria-hidden="true"><span class="highlighter"></span><b></b><ul></ul></div>
+  </figure>
 </div>
 <footer>Everything is saved only in this browser. Clearing browser data deletes it.</footer>
 

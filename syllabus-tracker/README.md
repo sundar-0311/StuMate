@@ -1,6 +1,6 @@
 # Syllabus Tracker (website + Chrome extension)
 
-**Build order: 1 of 3.**
+Part of [StuMate](../README.md). The page is in `../website/syllabus/`.
 
 ## Idea
 Upload your syllabus once. Then find where each topic is taught:
@@ -14,6 +14,7 @@ Upload your syllabus once. Then find where each topic is taught:
 
 ## Status (2026-12-23)
 - **Done:** website, test bench, and a first helper extension. Paste a YouTube link and it gets the transcript by itself.
+- **Added:** past exam papers, a study plan, "What's next" and notes. Tested with made-up papers only, not real ones.
 - **Not built:** a side panel or button on the YouTube page itself.
 - **Waiting:** Gemini and YouTube API tests need keys. Your own syllabus and lectures are not tested yet.
 
@@ -22,7 +23,7 @@ It must run from a small local server; double-clicking `index.html` will not wor
 ```
 npm start
 ```
-Run it in this folder, then open http://localhost:8000. Nothing needs installing except Node.js and Python. Without Node.js: `python -m http.server 8000 -d website`
+Run it in the main folder, then open http://localhost:8000 and choose **Study for an exam**. Nothing needs installing except Node.js.
 
 ### Install the extension (for testing)
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -37,29 +38,30 @@ It only works with the website at port 8000. When the site goes online, add its 
 
 ### Folders
 ```
+website/syllabus/     the page
+  index.html
+  css/style.css
+  js/                 app.js, components.js, parse.js, matcher.js, plan.js
+  vendor/             other people's code: pdfjs/, icons/
 syllabus-tracker/
-  website/          the site; publish only this folder
-    index.html
-    css/            tokens.css, style.css
-    js/             app.js, components.js, parse.js, matcher.js
-    vendor/         other people's code: pdfjs/, fonts/, icons/
-  extension/        the Chrome extension
-  tests/            automatic checks
-    accuracy/       measures how well topics are found
-      data/         test lectures and textbook
+  extension/          the Chrome extension
+  tests/              automatic checks
+    accuracy/         measures how well topics are found
+      data/           test lectures and textbook
 ```
 
 ### What is in each file
 | File | What it does |
 |---|---|
-| `website/index.html` | The page: title bar, topic checklist, and panels to add books and videos |
-| `website/css/tokens.css` | Every colour, text size and spacing rule for the light and dark themes. Change the look here |
-| `website/css/style.css` | Styles for each part of the page, including phones and tablets |
-| `website/js/app.js` | Runs the page: reads PDFs, saves progress, shows results |
-| `website/js/components.js` | The reusable parts: topic row, status badge, progress and syllabus map, unit, resource, dialog, file drop |
-| `website/js/parse.js` | Reads syllabus text, YouTube links and copied transcripts |
-| `website/js/matcher.js` | Finds topics in a book or transcript |
-| `website/vendor/` | pdf.js, which reads PDFs, the Geist and Anek fonts, and the licences, including the one for Lucide icons |
+| `website/syllabus/index.html` | The page: subject bar, topic checklist, and panels to add books and videos |
+| `website/shared/tokens.css` | Every colour, text size and spacing rule for the light and dark themes. Change the look here |
+| `website/syllabus/css/style.css` | Styles for each part of the page, including phones and tablets |
+| `website/syllabus/js/app.js` | Runs the page: reads PDFs, saves progress, shows results |
+| `website/syllabus/js/components.js` | The reusable parts: topic row, status badge, progress and syllabus map, unit, resource, dialog, file drop |
+| `website/syllabus/js/parse.js` | Reads syllabus text, YouTube links and copied transcripts |
+| `website/syllabus/js/matcher.js` | Finds topics in a book or transcript |
+| `website/syllabus/js/plan.js` | Counts how often a topic is asked, and decides what to study first and on which day |
+| `website/syllabus/vendor/` | pdf.js, which reads PDFs, and the licence for Lucide icons |
 | `extension/manifest.json` | Extension name, permissions, and which website it works with |
 | `extension/bridge.js` | Passes messages between the website and the extension |
 | `extension/background.js` | Opens the YouTube tab, gets the transcript, closes the tab |
@@ -72,7 +74,6 @@ syllabus-tracker/
 | `tests/accuracy/score.mjs`, `sources.mjs` | Helpers: scoring and loading test data |
 | `package.json` | The `npm` commands. The project has no packages to install |
 
-Publish only the `website` folder.
 
 ## Is it feasible?
 Yes. The free version without AI passed its first test (results below).
@@ -98,6 +99,12 @@ Probably, but not proven yet.
 3. Choose a textbook PDF and see the pages for each topic. Click to open that page.
 4. Paste a YouTube link to see timestamps. Without the extension, paste the transcript too.
 5. See progress per subject, and a **Find videos** link for each missing topic.
+
+**Added after the first version**
+1. **Past papers:** add one PDF for each exam. Each topic shows "Asked in 3 of 4 papers", with the question. Papers never count as a place where a topic is taught.
+2. **Study plan:** enter the exam date. Unfinished topics are spread from today to the day before the exam, most asked first, then in syllabus order. Today's list stays the same all day; missed topics are spread again the next day. Each subject has its own plan.
+3. **What's next:** the next unfinished topic, with links to its pages and times.
+4. **Notes:** a text box in each topic. Web links in it can be clicked.
 
 **Extension**
 1. On a YouTube video with captions, press **Find topics**.
@@ -197,15 +204,15 @@ Needs Node.js. In this folder:
 ```
 npm test                                             checks the matcher and the parsers
 npm run accuracy                                     options A and A2
-node tests/accuracy/gemini.mjs text hash             option D, one lecture (hash, bfs or dfs)
-node tests/accuracy/gemini.mjs link hash             option E, one lecture
-node tests/accuracy/youtube.mjs "data structures" "Bipartite Graphs"
+node syllabus-tracker/tests/accuracy/gemini.mjs text hash             option D, one lecture (hash, bfs or dfs)
+node syllabus-tracker/tests/accuracy/gemini.mjs link hash             option E, one lecture
+node syllabus-tracker/tests/accuracy/youtube.mjs "data structures" "Bipartite Graphs"
 ```
 The script for option B was removed after its test, because it needed about 575 MB of packages and did worse than option A.
 
 In PowerShell, set keys first with `$env:GEMINI_API_KEY="..."` and `$env:YOUTUBE_API_KEY="..."`. Never write a key in a file here.
 
-The correct answers are in `tests/accuracy/truth.mjs` and the matcher is `website/js/matcher.js`. Test data: [MIT 6.006](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) (CC BY-NC-SA) and [Open Data Structures](https://opendatastructures.org/) (CC BY). Use it for testing only; do not ship it with the product.
+The correct answers are in `tests/accuracy/truth.mjs` and the matcher is `website/syllabus/js/matcher.js`. Test data: [MIT 6.006](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) (CC BY-NC-SA) and [Open Data Structures](https://opendatastructures.org/) (CC BY). Use it for testing only; do not ship it with the product.
 
 ## Plan
 | Step | Build | Done when |
@@ -223,11 +230,12 @@ The website comes first because it is lower risk and useful on its own. Keep the
 
 ## Risks
 - **Topics explained in other words** are missed. Other names help; step 0b shows how much.
+- **Past papers** often describe a topic without naming it, so the count can be too low. A topic that was never asked still stays in the plan.
 - **Common words** such as "Introduction" or "Applications" match everywhere. Ask the student to make these topics specific.
 - **Hindi, Tamil or mixed-language lectures** and auto-captions: test these in step 0b.
 - **Page numbers:** page 214 of the PDF may be printed as page 190. Show the PDF page and say so.
 - **Scanned PDFs** have no text. Detect this and tell the student.
-- **Clearing browser data** deletes progress.
+- **Clearing browser data** deletes progress and notes.
 - **YouTube page changes** can break the transcript reader. Keep all page selectors in one file.
 - **YouTube's terms** restrict automated access. Read them before publishing.
 - **Textbook copyright:** the file never leaves the student's device. Do not add uploads to a server or sharing.

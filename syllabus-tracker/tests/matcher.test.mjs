@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findTopics, isListingPage } from '../website/js/matcher.js';
+import { findTopics, isListingPage } from '../../website/syllabus/js/matcher.js';
 const one = (name, texts, also) => findTopics([{ name, also }], texts.map((text, i) => ({ pos: i, text })))[0];
 test('ignores capitals, hyphens and plurals', () => assert.equal(one('Directed Graphs', ['a DIRECTED-graph here']).status, 'mentioned'));
 test('matches across caption lines', () => assert.equal(one('Hash Function', ['this is a hash', 'function']).sections[0].from, 0));

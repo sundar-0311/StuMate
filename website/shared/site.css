@@ -1,0 +1,51 @@
+/* The top bar on every page: home, the tools and the theme. */
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#site { background: var(--surface); border-bottom: 1px solid var(--border); }
+#site > div { display: flex; align-items: center; gap: 24px; max-width: 1328px; height: 56px; margin: 0 auto; padding: 0 24px; }
+#site a { color: var(--text-2); font: 500 var(--size-m)/20px var(--font); text-decoration: none; white-space: nowrap; }
+#site a:hover { color: var(--text); }
+#site a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: var(--radius-s); }
+#site .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#site #home { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--text); font: 600 20px/24px var(--display); }
+.logo { flex: none; width: 24px; height: 24px; fill: var(--accent); }
+.logo path { fill: none; stroke: var(--on-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#site nav { position: relative; display: flex; gap: 24px; height: 100%; }
+#site nav.live::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; background: var(--accent-text); transform-origin: left; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); opacity: var(--on, 0); transition: transform 220ms var(--ease), opacity 220ms var(--ease); }
+#site nav.live a { border-color: transparent !important; }
+#site nav a { display: flex; align-items: center; border-block: 2px solid transparent; }
+#site nav span { white-space: pre; }
+#site nav a[aria-current] { color: var(--text); border-bottom-color: var(--accent-text); }
+#mode { display: flex; gap: 2px; margin: 0 0 0 auto; border: 0; height: var(--control); padding: 4px; background: var(--surface-2); border-radius: var(--radius-m); }
+#mode label { position: relative; display: grid; place-items: center; width: 32px; color: var(--text-2); border-radius: var(--radius-s); cursor: pointer; transition: background-color var(--motion), color var(--motion); }
+#mode label:hover { color: var(--text); }
+#mode label:has(:checked) { color: var(--text); background: light-dark(var(--surface), var(--surface-3)); box-shadow: var(--shadow); }
+#mode label:has(:focus-visible) { outline: 2px solid var(--accent-text); }
+#mode input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.drop .icon { transition: translate 200ms var(--ease); }
+
+/* The navy top of each tool. The first cards of the page overlap its lower edge. */
+.band { color: var(--on-desk); background: var(--desk); }
+.band > div { display: flex; align-items: flex-start; gap: 24px; max-width: 1328px; margin: 0 auto; padding: 40px 24px 96px; }
+.band h2 { font: 600 clamp(28px, 3vw, 40px)/1.15 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.band p { max-width: 64ch; margin-top: 8px; color: var(--on-desk-2); font-size: var(--size-l); line-height: 24px; text-wrap: pretty; }
+.band + * { position: relative; margin-top: -56px !important; }
+.card.ruled, .next.ruled { background: linear-gradient(var(--margin), var(--margin)) 40px 0 / 1.5px 100% no-repeat, repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) 0 16px, var(--surface); }
+
+/* Notebook: blue lines, a red margin, ticks where a teacher puts them */
+.notebook { color: #14202e; font-size: var(--size-l); background: linear-gradient(#e08a86, #e08a86) 56px 0 / 1.5px 100% no-repeat, repeating-linear-gradient(transparent 0 39px, #cfdcec 39px 40px) 0 16px, #fff; }
+.notebook b { position: relative; display: block; height: 56px; padding: 26px 24px 0 72px; font: 600 20px/24px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notebook li { position: relative; display: flex; align-items: flex-end; gap: 16px; height: 40px; padding: 0 24px 7px 72px; line-height: 24px; }
+.notebook li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notebook small { color: #1857a8; font-size: var(--size-m); font-variant-numeric: tabular-nums; }
+.notebook .done::before { content: ""; position: absolute; left: 24px; bottom: 13px; width: 8px; height: 16px; border: solid #1d7447; border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.notebook .highlighter { position: absolute; left: 64px; right: 16px; top: 62px; height: 28px; background: #ffe58a; border-radius: 3px 8px 4px 6px; transform: translateY(calc(var(--line, 2) * 40px)); transition: transform 260ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) { #site *, #site ::after { transition: none !important; } }
+@media (max-width: 680px) {
+  .band > div { padding: 24px 16px 80px; }
+  #site > div { gap: 16px; padding: 0 16px; }
+  #site nav { gap: 16px; }
+  #site nav span { display: none; }
+}
+@media (max-width: 420px) { #home span { display: none; } }

@@ -1,60 +1,55 @@
 # Project Report Fixer (website)
 
-**Build order: 3 of 3.** If your college's report deadline is close, consider building this earlier.
+Part of [StuMate](../README.md). The page is in `../website/report/`. First version built.
 
 ## Idea
-Upload a messy Word file and get it back in your college's exact format. Free tools already make cover, certificate, abstract and index pages, so this one fixes the **whole report**.
+Upload a **sample** report that already has the right format, then your own messy report. You get back a copy of your report in the sample's format. Because the sample sets the rules, it works for any college.
 
-**For:** final-year students, starting with your own college only.
+**For:** final-year students.
 
-## First version does
-1. Upload a `.docx`.
-2. Fix page size, margins, fonts, line spacing, heading levels and numbering, captions, page numbers, and table of contents.
-3. Download the fixed `.docx` and a list of what changed and what needs a manual check.
+**Main promise to keep:** never change the wording, and never lose a table, image or equation. The fixed file is compared with the original before it is downloaded. If anything is missing, there is no download.
 
-**Never:** change the wording, or drop a table, image or equation.
+## Run it
+```
+npm start
+```
+Run it in the main folder, then open http://localhost:8000 in Chrome and choose **Fix a project report**. Nothing needs installing except Node.js. Files stay on the computer; nothing is uploaded.
 
-**Not in the first version:** other colleges, accounts, PDF input, AI rewriting, building cover pages.
+## What it does
+1. Learns from the sample: page size, margins, page borders, page numbers, and the font, size, alignment, spacing and indent of each part (chapter titles, 3 heading levels, normal text, lists, captions, tables, references).
+2. Finds the same parts in your report, even when headings are only bold text.
+3. Shows what will change, and lets you correct wrong guesses.
+4. Downloads the fixed `.docx`, with a list of changes and things to check yourself.
 
-## College format (fill this in first)
-Get the official document and copy the values here.
+It also starts chapters on a new page if the sample does, numbers the first pages i, ii, iii and the chapters 1, 2, 3 if the sample does, and makes tables fit the new margins.
 
-| Rule | Value |
+**Left as it is:** the cover page, code, text boxes, heading numbers you typed, and fonts such as Bamini or Symbol, where another font would change the letters.
+
+**Not in this version:** PDF or old `.doc` files, making the contents page, adding heading numbers, making cover pages, copying the sample's header text, AI rewriting.
+
+## Files
+| File | What it does |
 |---|---|
-| Paper size, margins | |
-| Body font, size, line spacing | |
-| Chapter and section heading styles | |
-| Figure and table captions | |
-| Page numbering (preliminary pages, chapters) | |
-| Reference style | |
-
-## Tools
-| Job | Tool |
-|---|---|
-| Edit the Word file | Python + `python-docx` |
-| Server and upload page | FastAPI + one HTML page |
-| Tests | `pytest` |
-| Hosting | Any host that runs Python (check current free plans) |
-
-### Approaches considered
-| Approach | Good | Bad |
-|---|---|---|
-| **Edit the Word file in place (chosen)** | Keeps tables, images and equations; student can still edit | Messy manual formatting takes many rules |
-| Extract content and rebuild (Pandoc + template) | Very consistent output | Can lose complex content |
-| Convert to Typst (your friend's idea) | Clean PDF | Conversion can lose content, and students usually need an editable Word file |
+| `website/report/index.html`, `css/` | The page and its look |
+| `website/report/js/app.js` | Runs the page |
+| `website/report/js/zip.js` | Opens and saves the zip inside a `.docx` |
+| `website/report/js/word.js` | Reads a Word file and works out how text really looks |
+| `website/report/js/report.js` | Finds headings, captions and other parts, and learns the sample's format. **Fix wrong guesses here** |
+| `website/report/js/fix.js` | Applies the format, and checks that nothing is lost |
+| `tests/checks.js`, `tests/run.mjs` | Automatic checks. They need Chrome. Run `npm test` |
+| `tests/make-files.py` | Makes the test reports with Microsoft Word |
 
 ## Plan
 | Step | Build | Done when |
 |---|---|---|
-| 1 | Collect the format rules and 5 real messy reports (with permission) | Table above is filled |
-| 2 | Script: margins, fonts, spacing | Test passes on all 5 |
-| 3 | Detect headings typed as bold text; numbering and captions | Wrong guesses are listed for the student |
-| 4 | Page numbers and table of contents | Correct after updating fields in Word |
-| 5 | Check that text, table and image counts match before and after | No loss in any of the 5 |
-| 6 | Upload page | A classmate fixes a report without your help |
+| 1 | Learn the format from a sample and apply it | **Built.** Tested with 3 made-up reports, opened in Word |
+| 2 | **Try 5 real messy reports,** with permission | Every page looks right, and nothing is lost |
+| 3 | Make the contents page and lists of figures and tables | Correct after "Update field" in Word |
+| 4 | Reference check: [5] in the text but not in the list, and the reverse | Finds all planted mistakes |
+| 5 | A classmate uses it without help | They submit the result |
 
 ## Risks
-- **Headings typed by hand** are hard to detect. Let the student confirm them.
-- **`python-docx` cannot calculate page numbers**, so the table of contents needs "Update field" in Word.
-- **Uploaded files:** accept only `.docx`, limit file size and unzipped size, and delete after download.
+- **Headings typed by hand** can be guessed wrong. The student can correct them before fixing.
+- **A badly formatted sample** gives a badly formatted report. The usual format of each part is used, so a few mistakes in the sample do not matter.
+- **Page count changes,** so a contents page typed by hand will be wrong.
 - **Seasonal use.** Most students need it once or twice a year.

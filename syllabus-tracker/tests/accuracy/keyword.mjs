@@ -1,5 +1,5 @@
 import { topics, videos } from './truth.mjs';
-import { findTopics } from '../../website/js/matcher.js';
+import { findTopics } from '../../../website/syllabus/js/matcher.js';
 import { vtt, book } from './sources.mjs';
 import { score } from './score.mjs';
 const src = { book: book() };
