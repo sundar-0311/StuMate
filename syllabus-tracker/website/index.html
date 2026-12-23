@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%234450d4'/><path d='M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Set before the page draws, so dark mode does not flash white
+  document.documentElement.style.colorScheme = localStorage.getItem('syllabus-tracker-mode') ?? '';
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<!-- Icons from Lucide, see vendor/icons/lucide-LICENSE -->
+<svg hidden>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+  <symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+  <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol>
+</svg>
+
+<header id="bar">
+  <div>
+    <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><path d="M6 8l2 2 3-4M6 16l2 2 3-4M14 9h4M14 17h4"/></svg>Syllabus Tracker</h1>
+    <span id="subject-box" class="select"><select id="subject" aria-label="Subject"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
+    <button type="button" id="new-subject"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New subject</button>
+    <fieldset id="mode">
+      <legend class="sr">Theme</legend>
+      <label title="Match my device"><input type="radio" name="mode" value=""><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="sr">Auto</span></label>
+      <label title="Light"><input type="radio" name="mode" value="light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="sr">Light</span></label>
+      <label title="Dark"><input type="radio" name="mode" value="dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="sr">Dark</span></label>
+    </fieldset>
+    <button type="button" id="options-button" popovertarget="options"><svg class="icon" aria-hidden="true"><use href="#i-ellipsis"/></svg>Options</button>
+    <div id="options" popover>
+      <button type="button" id="edit-topics"><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>Edit topics</button>
+      <button type="button" id="rename-subject"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Rename subject</button>
+      <button type="button" id="delete-subject"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete subject</button>
+    </div>
+  </div>
+</header>
+
+<noscript>This page needs JavaScript.</noscript>
+
+<div id="layout">
+  <main id="topics"></main>
+  <aside id="add" aria-label="Learning resources">
+    <h2>Resources <span id="sources-count"></span></h2>
+    <ul id="sources"></ul>
+    <p id="sources-empty" class="hint">Add a textbook or lecture to see where each topic is taught</p>
+    <h3>Add a resource</h3>
+    <details id="book-panel" name="add" class="add-panel">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span>Textbook<small>PDF, stays on this device</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <div class="body">
+      <label class="drop">
+        <input type="file" id="book-file" accept="application/pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+        <span><b>Choose a textbook PDF</b> or drop it here</span>
+      </label>
+      <p class="hint">Scanned books will not work, because they contain pictures, not text</p>
+      </div>
+    </details>
+    <details id="video-panel" name="add" class="add-panel">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-circle-play"/></svg><span>YouTube lecture<small>A link is enough with the extension</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <div class="body">
+      <form id="video-form">
+        <label>Video link <input id="video-link" required placeholder="https://www.youtube.com/watch?v=…"></label>
+        <details id="paste-panel">
+          <summary>Paste the transcript instead <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="body">
+            <label>Name (optional) <input id="video-title" maxlength="100"></label>
+            <label>Transcript <textarea id="video-text" rows="5"></textarea></label>
+            <p class="hint">On YouTube, open the video description, press <b>Show transcript</b>, then select and copy it all with the times.</p>
+          </div>
+        </details>
+        <button class="primary">Find topics</button>
+        <p class="hint">YouTube opens for a few seconds, then closes by itself</p>
+      </form>
+      </div>
+    </details>
+    <details id="syllabus-panel" name="add" class="add-panel">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>Syllabus<small>PDF or pasted text</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <div class="body">
+      <label class="drop">
+        <input type="file" id="syllabus-file" accept="application/pdf">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+        <span><b>Choose your syllabus PDF</b> or drop it here</span>
+      </label>
+      <form id="syllabus-form">
+        <label>Or paste the text <textarea id="syllabus-text" rows="6" required></textarea></label>
+        <button class="primary">Get topics</button>
+      </form>
+      </div>
+    </details>
+  </aside>
+</div>
+<footer>Everything is saved only in this browser. Clearing browser data deletes it.</footer>
+
+<div id="toast" hidden><span id="message" role="status"></span><button type="button" id="toast-close" class="ghost square" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p></p>
+    <input aria-labelledby="dialog-title" maxlength="80" required>
+    <div class="actions">
+      <button type="button" class="ghost" onclick="this.closest('dialog').close('')">Cancel</button>
+      <button value="ok" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Syllabus Tracker Helper",
+  "version": "0.2.0",
+  "description": "Gets YouTube transcripts and video links for the Syllabus Tracker website.",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    { "matches": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"], "js": ["bridge.js"], "run_at": "document_start" }
+  ]
+}
